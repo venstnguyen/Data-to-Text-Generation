@@ -1,0 +1,15 @@
+Device used: mps
+Baseline Val: {'ROUGE-1': np.float64(81.49), 'ROUGE-2': np.float64(61.29), 'ROUGE-L': np.float64(70.13), 'BLEU': 69.53, 'SER (%)': 11.38, 'Missing Slots': 317, 'Hallucinated Slots': 75, 'Total Slots': 3445}
+Baseline Test: {'ROUGE-1': np.float64(80.98), 'ROUGE-2': np.float64(58.12), 'ROUGE-L': np.float64(66.53), 'BLEU': 63.89, 'SER (%)': 8.69, 'Missing Slots': 367, 'Hallucinated Slots': 11, 'Total Slots': 4352}
+Baseline Per-Slot Test (%): {'name': 100.0, 'eatType': 100.0, 'food': 94.32, 'priceRange': 85.83, 'customer rating': 94.03, 'area': 99.82, 'familyFriendly': 56.64, 'near': 100.0}
+Tuned Val: {'ROUGE-1': np.float64(85.45), 'ROUGE-2': np.float64(66.56), 'ROUGE-L': np.float64(74.01), 'BLEU': 72.42, 'SER (%)': 7.49, 'Missing Slots': 195, 'Hallucinated Slots': 63, 'Total Slots': 3445}
+Tuned Test: {'ROUGE-1': np.float64(83.3), 'ROUGE-2': np.float64(60.52), 'ROUGE-L': np.float64(67.61), 'BLEU': 66.35, 'SER (%)': 6.23, 'Missing Slots': 261, 'Hallucinated Slots': 10, 'Total Slots': 4352}
+Tuned Per-Slot Test (%): {'name': 100.0, 'eatType': 100.0, 'food': 100.0, 'priceRange': 98.96, 'customer rating': 98.74, 'area': 99.82, 'familyFriendly': 56.12, 'near': 100.0}
+
+Sample Error Cases:
+{'mr': 'name[Blue Spice], eatType[pub], food[Chinese], area[city centre], familyFriendly[no], near[Rainbow Vegetarian Café]', 'prediction': 'Blue Spice is a pub providing Chinese food It is located in the city centre. It is near Rainbow Vegetarian Café.', 'missing': ['familyFriendly[no]'], 'hallucinated': []}
+{'mr': 'name[Blue Spice], eatType[pub], food[Chinese], area[city centre], familyFriendly[yes], near[Rainbow Vegetarian Café]', 'prediction': 'Blue Spice is a pub providing Chinese food It is located in the city centre. It is near Rainbow Vegetarian Café.', 'missing': ['familyFriendly[yes]'], 'hallucinated': []}
+{'mr': 'name[Blue Spice], eatType[pub], food[Chinese], area[riverside], familyFriendly[no], near[Rainbow Vegetarian Café]', 'prediction': 'Blue Spice is a pub providing Chinese food It is located in the riverside. It is near Rainbow Vegetarian Café.', 'missing': ['familyFriendly[no]'], 'hallucinated': []}
+{'mr': 'name[Blue Spice], eatType[pub], food[Chinese], area[riverside], familyFriendly[yes], near[Rainbow Vegetarian Café]', 'prediction': 'Blue Spice is a pub providing Chinese food It is located in the riverside. It is near Rainbow Vegetarian Café.', 'missing': ['familyFriendly[yes]'], 'hallucinated': []}
+{'mr': 'name[Blue Spice], eatType[restaurant], food[Chinese], area[riverside], familyFriendly[no], near[Rainbow Vegetarian Café]', 'prediction': 'Blue Spice is a restaurant providing Chinese food It is located in the riverside. It is near Rainbow Vegetarian Café.', 'missing': ['familyFriendly[no]'], 'hallucinated': []}
+{'mr': 'name[Cocum], eatType[coffee shop], customer rating[high], near[Burger King]', 'prediction': 'Cocum is a coffee shop near Burger King. It has a high customer rating.', 'missing': [], 'hallucinated': ['priceRange[high]']}
